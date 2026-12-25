@@ -40,7 +40,7 @@ aside a,details nav a { display:flex; align-items:center; min-height:44px; paddi
 aside a:hover,details nav a:hover { border-color:var(--accent); color:var(--accent); background:var(--wash) }
 details { display:none; margin-top:1.5rem; border-block:1px solid var(--edge); padding:.3rem 0 }
 summary { cursor:pointer; padding:.7rem 0; color:var(--accent) }
-article,.home { max-width:44rem; font-size:1.075rem; line-height:1.72 }
+article { max-width:44rem; font-size:1.075rem; line-height:1.72 }
 article>p:first-child { font-size:1.16rem }
 section { scroll-margin-top:1.5rem; margin-top:2.5rem }
 h2 { font-size:clamp(1.38rem,2.4vw,1.8rem); margin-bottom:1rem }
@@ -52,13 +52,45 @@ strong { font-weight:680 }
 footer { border-top:1px solid var(--edge) }
 footer a, .end a { display:inline-flex; align-items:center; min-height:44px }
 .end { display:flex; flex-wrap:wrap; gap:.4rem 1.5rem; justify-content:space-between; margin-top:2.5rem; border-top:1px solid var(--edge); padding-top:1.3rem; font-weight:600 }
-.home { margin:1.8rem auto 1rem }
-.tiles { display:grid; gap:1rem; margin:2.2rem 0 }
-.tiles a { display:grid; grid-template-columns:1fr auto; align-items:center; color:var(--ink); gap:.45rem 1rem; background:var(--paper); border:1px solid var(--edge); border-radius:1.2rem; padding:1.5rem; text-decoration:none }
-.tiles a:hover { border-color:var(--accent) }
-.tiles span { display:block; font-size:1rem; color:var(--sub); grid-column:1 }
-.tiles b { font-size:1.45rem; color:var(--accent); line-height:1.25 }
-.tiles i { grid-row:1/3; grid-column:2; color:var(--accent); font-style:normal; font-size:1.6rem }
+.welcome {
+  display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); align-items:center;
+  padding:clamp(1.4rem,4vw,3.8rem); gap:1rem; border-radius:1.65rem; color:#fff;
+  background:radial-gradient(ellipse at 86% 30%, #7432bd, transparent 62%), #2b1049;
+}
+.welcome .kicker { color:#e4ccff }
+.welcome h1 { font-size:clamp(2rem,4.8vw,3.65rem) }
+.welcome p { color:#f3eaff; font-size:clamp(1rem,1.55vw,1.125rem); max-width:53ch }
+.weights { width:100%; display:block }
+.contact {
+  display:inline-flex; align-items:center; gap:.68rem; min-height:48px; margin-top:1.5rem;
+  max-width:100%; padding:.75rem 1.15rem; background:white; color:#4e207e;
+  border-radius:.85rem; font-weight:700; text-decoration:none;
+}
+.contact svg { flex:none }
+.contact:hover { background:#f0e5ff }
+.contact:focus-visible { outline-color:white }
+.answers { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); gap:clamp(2rem,6vw,5rem); align-items:start; margin-top:3rem }
+.answers section { margin:0 }
+.answers details { display:block; margin:0; border-top:none; padding:0 }
+.answers summary {
+  list-style:none; display:flex; align-items:center; gap:1.5rem; justify-content:space-between;
+  padding:1.14rem .15rem; font-size:1.1rem; line-height:1.45; color:var(--ink); font-weight:620;
+}
+.answers summary::-webkit-details-marker { display:none }
+.answers summary::after {
+  content:""; width:.5rem; height:.5rem; flex:none; margin-right:.45rem;
+  border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-.1rem) rotate(45deg); color:var(--accent);
+}
+.answers [open] summary::after { transform:translateY(.12rem) rotate(225deg) }
+.answers [open] summary,.answers summary:hover { color:var(--accent) }
+.answers details p:last-child { padding-bottom:1.25rem }
+.tips { padding:clamp(1.25rem,3vw,2rem); background:var(--paper); border:1px solid var(--edge); border-radius:1.25rem }
+.tips h2 { font-size:1.38rem; line-height:1.24 }
+.tips p { color:var(--sub) }
+.tips nav { border-top:1px solid var(--edge); margin-top:1.5rem; padding-top:.7rem }
+.tips a { display:flex; align-items:center; justify-content:space-between; min-height:48px; font-weight:650; text-decoration:none }
+.tips a:hover { text-decoration:underline }
+.tips a span { font-size:1.25rem }
 .skip { position:absolute; left:1rem; top:-10rem; padding:1rem; background:var(--paper) }
 .skip:focus { top:1rem; z-index:1 }
 @media (max-width: 56rem) {
@@ -68,13 +100,24 @@ footer a, .end a { display:inline-flex; align-items:center; min-height:44px }
   article { margin-inline:auto }
   .bar { padding-block:.55rem }
   .lang a { padding-inline:.62rem }
-  article,.home { font-size:1.03rem }
-  .home { margin-top:.6rem }
+  article { font-size:1.03rem }
+  .answers { grid-template-columns:1fr; margin-top:2rem }
   section { margin-top:2rem }
+}
+@media (max-width:42rem) {
+  .welcome { grid-template-columns:minmax(0,1fr) 25%; gap:0 .4rem; border-radius:1.25rem }
+  .intro { display:contents }
+  .weights { grid-row:1/3; grid-column:2; width:115%; margin-left:-5% }
+  .welcome p,.contact { grid-column:1/-1; justify-self:start }
+  .contact { font-size:.96rem; padding:.75rem; gap:.5rem }
+  .answers summary { gap:1rem; font-size:1.03rem }
+  .welcome h1 { font-size:clamp(1.85rem,7.7vw,2.4rem) }
 }
 @media print {
   header,aside,details,footer,.skip,.end { display:none }
-  .grid { display:block; border:0; margin-top:1rem; padding:0 }
+  .grid,.welcome,.answers { display:block; border:0; margin-top:1rem; padding:0 }
+  .welcome,.welcome .kicker,.welcome p { color:black; background:none }
+  .weights { display:none }
   .wrap,article { width:100%; max-width:none }
   main { padding:0 }
   body { background:white; color:black }
